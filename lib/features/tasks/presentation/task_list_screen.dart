@@ -14,33 +14,47 @@ class TaskListScreen extends StatelessWidget {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async {
-          final draft = await context.push<TaskDraft>('/new');
+        onPressed: viewModel.isSaving || viewModel.isLoading
+            ? null
+            : () async {
+                final draft = await context.push<TaskDraft>('/new');
 
-          if (!context.mounted || draft == null) return;
+                if (!context.mounted || draft == null) return;
 
-          try {
-            await context.read<TasksViewModel>().createTask(
-              draft.title,
-              draft.description,
-              draft.priority,
-            );
+                final vm = context.read<TasksViewModel>();
 
-            if (!context.mounted) return;
+                if (vm.isSaving || vm.isLoading) return;
 
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Tarea creada correctamente.')),
-            );
-          } catch (error) {
-            if (!context.mounted) return;
+                try {
+                  await vm.createTask(
+                    draft.title,
+                    draft.description,
+                    draft.priority,
+                  );
 
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('No se pudo crear la tarea.')),
-            );
-          }
-        },
-        icon: const Icon(Icons.add),
-        label: const Text('Nueva tarea'),
+                  if (!context.mounted) return;
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Tarea creada correctamente.'),
+                    ),
+                  );
+                } catch (error) {
+                  if (!context.mounted) return;
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('No se pudo crear la tarea.')),
+                  );
+                }
+              },
+        icon: viewModel.isSaving
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : const Icon(Icons.add),
+        label: Text(viewModel.isSaving ? 'Guardando...' : 'Nueva tarea'),
       ),
 
       appBar: AppBar(
@@ -48,7 +62,7 @@ class TaskListScreen extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: 'Actualizar tareas',
-            onPressed: viewModel.isLoading
+            onPressed: viewModel.isLoading || viewModel.isSaving
                 ? null
                 : () => context.read<TasksViewModel>().loadTasks(),
             icon: const Icon(Icons.refresh),
@@ -71,7 +85,9 @@ class TaskListScreen extends StatelessWidget {
             Text(viewModel.errorMessage!),
             const SizedBox(height: 12),
             ElevatedButton(
-              onPressed: () => context.read<TasksViewModel>().loadTasks(),
+              onPressed: viewModel.isSaving
+                  ? null
+                  : () => context.read<TasksViewModel>().loadTasks(),
               child: const Text('Reintentar'),
             ),
           ],
@@ -86,7 +102,9 @@ class TaskListScreen extends StatelessWidget {
             const Text('Todavía no hay tareas para mostrar.'),
             const SizedBox(height: 12),
             ElevatedButton(
-              onPressed: () => context.read<TasksViewModel>().loadTasks(),
+              onPressed: viewModel.isSaving
+                  ? null
+                  : () => context.read<TasksViewModel>().loadTasks(),
               child: const Text('Actualizar'),
             ),
           ],
@@ -95,7 +113,11 @@ class TaskListScreen extends StatelessWidget {
     }
 
     return RefreshIndicator(
-      onRefresh: () => context.read<TasksViewModel>().loadTasks(),
+      onRefresh: () async {
+        final vm = context.read<TasksViewModel>();
+        if (vm.isSaving) return;
+        await vm.loadTasks();
+      },
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),
@@ -112,7 +134,9 @@ class TaskListScreen extends StatelessWidget {
               title: Text(task.title),
               subtitle: Text('Prioridad: ${task.priority}'),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push('/task/${task.id}'),
+              onTap: viewModel.isSaving
+                  ? null
+                  : () => context.push('/task/${task.id}'),
             ),
           );
         },

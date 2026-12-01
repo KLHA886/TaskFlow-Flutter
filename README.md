@@ -192,3 +192,30 @@ JSONPlaceholder es una API de prueba que simula las operaciones POST, PATCH y DE
 Al realizar una nueva consulta GET o reiniciar la aplicación, se recuperan los datos originales de la API.
 
 La descripción y la prioridad de las tareas nuevas se mantienen localmente durante la ejecución de la aplicación.
+
+## Semana 6 – Sesión 11: Explicar errores y permitir recuperarse
+
+Se mejoró el manejo de errores de TaskFlow utilizando Dio, Provider y la arquitectura MVVM.
+
+### Funcionalidades implementadas
+
+- Creación de la excepción personalizada `TaskFailure`.
+- Identificación de errores de conexión a internet.
+- Manejo de tiempos de espera agotados (Timeout).
+- Identificación de errores HTTP del servidor.
+- Mensajes de error comprensibles para el usuario.
+- Recuperación mediante el botón Reintentar.
+- Implementación de `isSaving` para evitar solicitudes repetidas.
+- Deshabilitación de botones durante las operaciones de guardado.
+- Indicadores de progreso durante las solicitudes.
+- Restablecimiento del estado mediante `finally`.
+
+### Pruebas realizadas
+
+- Error de conexión: «Revisa tu conexión a internet.»
+- Error HTTP 404: «La API respondió con HTTP 404.»
+- Timeout: «El servidor tardó demasiado.»
+- Recuperación del listado de tareas mediante una respuesta HTTP 200.
+- Comprobación de las operaciones de creación, edición y eliminación.
+
+Se restauró la ruta original `/todos` y los tiempos de espera de 10 segundos después de las pruebas.
