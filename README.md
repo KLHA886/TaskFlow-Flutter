@@ -219,3 +219,40 @@ Se mejoró el manejo de errores de TaskFlow utilizando Dio, Provider y la arquit
 - Comprobación de las operaciones de creación, edición y eliminación.
 
 Se restauró la ruta original `/todos` y los tiempos de espera de 10 segundos después de las pruebas.
+
+## Semana 6 – Sesión 12: Probar modelos, ViewModel y widgets
+
+Se implementaron pruebas automatizadas para comprobar el funcionamiento de TaskFlow sin depender de la API JSONPlaceholder.
+
+### Funcionalidades implementadas
+
+- Prueba unitaria de conversión de JSON al modelo Task.
+- Implementación de FakeTaskRepository con datos en memoria.
+- Prueba del estado vacío del ViewModel.
+- Prueba del manejo de errores mediante TaskFailure.
+- Prueba de validación del título obligatorio en el formulario.
+- Prueba de visualización del estado vacío del listado.
+
+### Archivos creados
+
+- `test/task_model_test.dart`
+- `test/fake_task_repository.dart`
+- `test/tasks_view_model_test.dart`
+- `test/task_widgets_test.dart`
+
+### Resultados de las pruebas
+
+Se implementaron cinco pruebas nuevas y se conservó la prueba existente del proyecto.
+
+- Total de pruebas: 6.
+- Pruebas aprobadas: 6.
+- Pruebas fallidas: 0.
+
+Comandos utilizados:
+
+- `flutter test`
+- `flutter test --no-pub`
+
+Resultado: All tests passed!
+
+Las pruebas utilizan datos controlados y permiten verificar el comportamiento de la aplicación sin realizar solicitudes a la API real.
