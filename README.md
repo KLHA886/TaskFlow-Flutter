@@ -256,3 +256,42 @@ Comandos utilizados:
 Resultado: All tests passed!
 
 Las pruebas utilizan datos controlados y permiten verificar el comportamiento de la aplicación sin realizar solicitudes a la API real.
+
+## Semana 7 – Sesión 13: Guardar preferencias pequeñas
+
+### Objetivo
+
+Implementar la persistencia local del nombre del usuario mediante el paquete `shared_preferences`.
+
+### Funcionalidades implementadas
+
+- Lectura y escritura asíncrona mediante `SharedPreferencesAsync`.
+- Almacenamiento del nombre con la clave `user_name`.
+- Nombre inicial predeterminado: Estudiante.
+- Pantalla de configuración para modificar el nombre.
+- Nueva ruta `/settings`.
+- Botón de configuración en el listado de tareas.
+- Confirmación del guardado mediante un SnackBar.
+- Recuperación del nombre después de cerrar y volver a abrir la aplicación.
+
+### Archivos creados
+
+- `lib/core/user_preferences.dart`
+- `lib/core/settings_screen.dart`
+
+### Archivos modificados
+
+- `lib/app/taskflow_app.dart`
+- `lib/features/tasks/presentation/task_list_screen.dart`
+- `pubspec.yaml`
+- `pubspec.lock`
+
+### Persistencia local
+
+El nombre se almacena como una preferencia local no sensible. No representa una sesión autenticada y no se almacenan contraseñas ni tokens de autenticación.
+
+### Resultado observable
+
+TaskFlow permite guardar y recuperar el nombre del usuario después de reiniciar la aplicación, utilizando el mismo almacenamiento local del navegador.
+
+Se conservan las funcionalidades del CRUD, la navegación, el manejo de errores y las pruebas automatizadas de las sesiones anteriores.
