@@ -1,6 +1,6 @@
-# taskflow
+# TaskFlow
 
-A new Flutter project.
+Aplicación Flutter para la organización y gestión de tareas académicas.
 
 ## Getting Started
 
@@ -67,15 +67,14 @@ La entidad Task contiene:
 - La navegación debe ser sencilla y comprensible.
 - Si una tarea no existe, se debe mostrar un mensaje en lugar de cerrar la aplicación.
 
-### Contrato de API que necesitaremos
-
+### Contrato de API previsto inicialmente
 - GET /tasks: listar tareas.
 - GET /tasks/:id: consultar el detalle de una tarea.
 - POST /tasks: crear una tarea.
 - PATCH /tasks/:id: actualizar una tarea.
 - DELETE /tasks/:id: eliminar una tarea.
 
-La API se seleccionará más adelante. Estas rutas representan las operaciones previstas y todavía no están conectadas a un servidor.
+Estas rutas corresponden a la planificación inicial del proyecto. Posteriormente se seleccionó JSONPlaceholder, que utiliza las rutas /todos descritas en las siguientes secciones.
 
 ## API de tareas
 
@@ -118,7 +117,7 @@ La aplicación conserva la arquitectura MVVM con Provider:
 
 ### Actualización de tareas
 
-Actualmente, el botón para marcar una tarea como completada modifica únicamente los datos almacenados temporalmente en memoria.
+En esta etapa inicial del proyecto, el botón para marcar una tarea como completada modificaba únicamente los datos almacenados temporalmente en memoria. Posteriormente se incorporaron las operaciones CRUD mediante la API REST.
 
 Estos cambios no se guardan en JSONPlaceholder. Al reiniciar la aplicación, las tareas recuperan los estados enviados por la API.
 
@@ -333,3 +332,262 @@ Los filtros trabajan sobre una lista derivada sin modificar la lista original ni
 ### Resultado verificable
 
 TaskFlow permite buscar por título, filtrar por estado y recuperar la lista completa de tareas.
+
+## Semana 8 – Sesión 15: Preparar documentación y calidad
+
+### TaskFlow
+
+TaskFlow es una aplicación desarrollada con Flutter para ayudar a los
+estudiantes a organizar sus actividades académicas, consultar sus tareas
+y controlar cuáles están pendientes o completadas.
+
+### Funcionalidades actuales
+
+- Consulta de tareas mediante una API REST.
+- Visualización de la lista y el detalle de las tareas.
+- Creación, edición y eliminación de tareas.
+- Cambio del estado de una tarea.
+- Validación de formularios.
+- Manejo de estados de carga, datos, vacío y error.
+- Recuperación de errores mediante el botón Reintentar.
+- Búsqueda por título y filtrado de tareas pendientes.
+- Almacenamiento local del nombre del usuario.
+- Mejoras de accesibilidad mediante tooltip y semanticLabel.
+- Pruebas automatizadas.
+
+### Requisitos
+
+Para instalar y ejecutar TaskFlow se necesita:
+
+- Flutter SDK.
+- Dart SDK, incluido en Flutter.
+- Git.
+- Visual Studio Code o Android Studio.
+- Conexión a internet para descargar dependencias y consultar la API.
+- Google Chrome para ejecutar la versión web.
+- Android SDK y un emulador o teléfono Android para la ejecución móvil.
+
+### Instalación y ejecución
+
+1. Clonar el repositorio:
+
+   ```shell
+   git clone https://github.com/KLHA886/TaskFlow-Flutter.git
+   ```
+
+2. Ingresar a la carpeta del proyecto:
+
+   ```shell
+   cd TaskFlow-Flutter
+   ```
+
+3. Comprobar el entorno de desarrollo:
+
+   ```shell
+   flutter doctor
+   ```
+
+4. Instalar las dependencias:
+
+   ```shell
+   flutter pub get
+   ```
+
+5. Consultar los dispositivos disponibles:
+
+   ```shell
+   flutter devices
+   ```
+
+6. Ejecutar la aplicación:
+
+   ```shell
+   flutter run
+   ```
+
+   Para ejecutar TaskFlow específicamente en Google Chrome:
+
+   ```shell
+   flutter run -d chrome --web-port=8080
+   ```
+
+### Arquitectura
+
+TaskFlow utiliza la arquitectura MVVM con Provider para gestionar
+el estado de la aplicación y separar las responsabilidades.
+
+Flujo de comunicación:
+
+View → ViewModel → Repository → TaskApiService → API REST
+
+- View: presenta la interfaz y recibe las acciones del usuario.
+- ViewModel: administra el estado y la lógica de presentación.
+- Repository: abstrae el acceso a los datos.
+- TaskApiService: realiza las solicitudes HTTP mediante Dio.
+- Model: representa los datos de las tareas.
+
+Provider y ChangeNotifier permiten actualizar la interfaz cuando
+cambia el estado de la aplicación.
+
+### Estructura del proyecto
+
+- `lib/app/`: configuración principal y navegación.
+- `lib/core/`: manejo de errores y preferencias locales.
+- `lib/features/tasks/`: funcionalidades relacionadas con las tareas.
+- `lib/features/tasks/presentation/`: pantallas, controles y ViewModel.
+- `test/`: pruebas automatizadas.
+
+Archivos principales:
+
+- `lib/main.dart`: punto de entrada de la aplicación.
+- `lib/app/taskflow_app.dart`: configuración de TaskFlow y sus rutas.
+- `lib/core/task_failure.dart`: manejo de errores personalizados.
+- `lib/core/user_preferences.dart`: almacenamiento local del nombre.
+- `lib/core/settings_screen.dart`: pantalla de configuración.
+- `lib/features/tasks/presentation/tasks_view_model.dart`: gestión
+  del estado y las operaciones de las tareas.
+- `lib/features/tasks/presentation/task_list_screen.dart`: listado
+  de tareas.
+- `lib/features/tasks/presentation/task_search_controls.dart`:
+  controles de búsqueda y filtrado.
+- `pubspec.yaml`: dependencias y configuración del proyecto.
+
+### Tecnologías utilizadas
+
+- Flutter y Dart.
+- Provider.
+- ChangeNotifier.
+- Dio.
+- GoRouter.
+- SharedPreferences.
+- JSONPlaceholder.
+- Git y GitHub.
+
+### API REST
+
+TaskFlow utiliza la API pública JSONPlaceholder.
+
+URL base: https://jsonplaceholder.typicode.com
+
+| Método | Endpoint | Operación |
+|--------|----------|-----------|
+| GET | `/todos?userId=2` | Consultar tareas |
+| POST | `/todos` | Crear una tarea |
+| PATCH | `/todos/:id` | Actualizar una tarea |
+| DELETE | `/todos/:id` | Eliminar una tarea |
+
+Los campos JSON proporcionados por la API son:
+
+- `id`: identificador de la tarea.
+- `userId`: identificador del usuario.
+- `title`: título de la tarea.
+- `completed`: estado de la tarea.
+
+El modelo Task adapta el campo completed a isCompleted e incorpora
+los campos description y priority para el funcionamiento local
+de la aplicación.
+
+### Limitaciones conocidas
+
+- JSONPlaceholder es una API de prueba.
+- Las operaciones POST, PATCH y DELETE son simuladas.
+- Los cambios realizados no se almacenan permanentemente en el servidor.
+- Al consultar nuevamente la API o reiniciar la aplicación, pueden
+  recuperarse los datos originales.
+- La descripción y la prioridad no son campos originales de la API.
+- Las tareas no cuentan con almacenamiento local permanente.
+- El nombre del usuario se guarda mediante preferencias locales.
+- La aplicación no implementa autenticación de usuarios.
+- La consulta de tareas remotas requiere conexión a internet.
+
+### Pruebas y calidad del código
+
+Para comprobar la calidad del proyecto, ejecutar:
+
+```shell
+dart format lib test
+flutter analyze
+flutter test
+```
+
+Resultados obtenidos durante la sesión 15:
+
+- Archivos revisados: 21.
+- Archivos que necesitaron formato: 0.
+- Errores de análisis: 0.
+- Pruebas automatizadas aprobadas: 6.
+- Pruebas automatizadas fallidas: 0.
+
+Las pruebas comprueban la conversión del modelo Task, los estados
+del ViewModel, el manejo de errores y la validación de widgets.
+
+### Lista de verificación funcional
+
+- [x] La aplicación inicia y consulta la API.
+- [x] Lista y detalle muestran la tarea correcta.
+- [x] Crear, editar y eliminar muestran éxito o error.
+- [x] Reintentar recupera una carga fallida.
+- [x] La búsqueda y los filtros funcionan.
+- [x] Las preferencias locales funcionan.
+- [x] flutter analyze termina sin errores.
+- [x] flutter test termina con todas las pruebas aprobadas.
+
+### Capturas de pantalla
+
+Las siguientes imágenes muestran las funcionalidades
+implementadas durante el desarrollo de TaskFlow.
+
+#### 1. Lista de tareas
+
+Visualización de las tareas obtenidas mediante la API REST.
+
+![Lista de tareas](docs/capturas/lista.png)
+
+#### 2. Detalle de tarea
+
+Visualización de la información y actualización de una tarea.
+
+![Detalle de tarea](docs/capturas/detalle.png)
+
+#### 3. Formulario de nueva tarea
+
+Formulario para ingresar el título, descripción, prioridad
+y fecha opcional de una tarea.
+
+![Formulario de nueva tarea](docs/capturas/formulario.png)
+
+#### 4. Manejo de errores
+
+Mensaje de error de conexión y opción para reintentar
+la consulta a la API.
+
+![Manejo de errores](docs/capturas/error.png)
+
+#### 5. Búsqueda y filtros
+
+Combinación de búsqueda por título y filtro de tareas
+pendientes.
+
+![Búsqueda y filtros](docs/capturas/filtros.png)
+
+#### 6. Configuración del usuario
+
+Pantalla para configurar el nombre del usuario mediante
+preferencias locales.
+
+![Configuración del usuario](docs/capturas/configuracion.png)
+
+### Trabajo autónomo incremental
+
+Se realizó la revisión funcional de TaskFlow, la comprobación del
+formato del código, el análisis estático y la ejecución de las
+pruebas automatizadas.
+
+Se completó la documentación de instalación, arquitectura,
+funcionalidades, API y limitaciones conocidas, conservando el
+avance de las sesiones anteriores.
+
+### Resultado observable
+
+TaskFlow dispone de documentación para orientar a otra persona
+en la instalación, ejecución y comprensión del proyecto.
