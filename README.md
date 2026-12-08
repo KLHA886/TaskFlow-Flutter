@@ -295,3 +295,41 @@ El nombre se almacena como una preferencia local no sensible. No representa una 
 TaskFlow permite guardar y recuperar el nombre del usuario después de reiniciar la aplicación, utilizando el mismo almacenamiento local del navegador.
 
 Se conservan las funcionalidades del CRUD, la navegación, el manejo de errores y las pruebas automatizadas de las sesiones anteriores.
+
+## Semana 7 – Sesión 14: Buscar, filtrar y mejorar accesibilidad
+
+### Objetivo
+
+Implementar la búsqueda por título, el filtrado por estado y mejoras de accesibilidad en TaskFlow, conservando la lista original de tareas.
+
+### Funcionalidades implementadas
+
+- Búsqueda por título sin distinguir mayúsculas y minúsculas.
+- Filtro para mostrar únicamente tareas pendientes.
+- Combinación de búsqueda y filtro de estado.
+- Botón Limpiar filtros para recuperar la lista completa.
+- Mensaje cuando no existen coincidencias.
+- Conservación del texto mediante TextEditingController.
+- Etiquetas tooltip en los botones de icono.
+- Etiquetas semanticLabel para identificar tareas pendientes y completadas.
+- Conservación de las funcionalidades CRUD, manejo de errores y preferencias locales.
+
+### Archivos creados
+
+- `lib/features/tasks/presentation/task_search_controls.dart`
+
+### Archivos modificados
+
+- `lib/features/tasks/presentation/tasks_view_model.dart`
+- `lib/features/tasks/presentation/task_list_screen.dart`
+- `README.md`
+
+### Trabajo autónomo incremental
+
+Se implementó y comprobó la combinación de búsqueda por título y filtro de tareas pendientes, el mensaje sin resultados y la recuperación de la lista completa mediante el botón Limpiar filtros.
+
+Los filtros trabajan sobre una lista derivada sin modificar la lista original ni realizar nuevas consultas a la API.
+
+### Resultado verificable
+
+TaskFlow permite buscar por título, filtrar por estado y recuperar la lista completa de tareas.
